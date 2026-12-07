@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minik Çete – Enerji ve Kahkaha Paketi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg1:#fff4e2;--bg2:#ffe9f3;--bg3:#e5f7ff;
+  --card:#ffffff;--ink:#2d1e3e;--soft:#6c5a7d;
+  --pink:#ff5c8a;--peach:#ff9f68;--butter:#ffd166;--mint:#06d6a0;--sky:#4ea8de;--lav:#a78bfa;
+  --line:#f0dfd3;--shadow:0 10px 26px rgba(45,30,62,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  font:600 16px/1.6 "Quicksand",system-ui,-apple-system,sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 52%,var(--bg3));
+  background-attachment:fixed;
+  padding-bottom:96px;
+  overflow-x:hidden;
+}
+h1,h2,h3,.badge,.dj-title{font-family:"Fredoka","Quicksand",system-ui,sans-serif;margin:0}
+h1{font-size:clamp(2.2rem,6.5vw,3.8rem);line-height:1.08}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:.3em}
+p{margin:0 0 .8em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+section{padding:38px 0}
+.lead{color:var(--soft);font-size:1.05rem;max-width:62ch}
+
+/* Floating background shapes */
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.floater{position:absolute;font-size:2rem;opacity:.35;animation:floatSlow 14s ease-in-out infinite}
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-28px) rotate(10deg)}
+}
+
+/* Sticky Top DJ / Music Bar */
+.dj-bar{
+  position:sticky;top:10px;z-index:50;margin:12px auto 0;max-width:1004px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border:2px solid var(--line);border-radius:24px;padding:10px 14px;
+  box-shadow:var(--shadow);display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;
+}
+.dj-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dj-tracks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.trk-btn{
+  border:2px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:999px;padding:6px 12px;font:700 .85rem "Quicksand",sans-serif;
+  cursor:pointer;transition:transform .15s,background .15s,border-color .15s;
+}
+.trk-btn:hover{transform:translateY(-2px)}
+.trk-btn.active{background:var(--butter);border-color:#e5a922;color:#2d1e3e;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.trk-btn.auto.active{background:var(--mint);border-color:#059669;color:#083325}
+
+.btn{
+  border:0;border-radius:999px;padding:11px 20px;cursor:pointer;
+  font:700 .98rem "Fredoka","Quicksand",sans-serif;letter-spacing:.02em;
+  background:var(--pink);color:#fff;box-shadow:0 4px 0 #c93b66;
+  transition:transform .12s,box-shadow .12s;display:inline-flex;align-items:center;gap:7px;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c93b66}
+.btn.sun{background:var(--butter);color:var(--ink);box-shadow:0 4px 0 #d4a124}
+.btn.mint{background:var(--mint);color:#063b2c;box-shadow:0 4px 0 #059e75}
+.btn.sky{background:var(--sky);color:#fff;box-shadow:0 4px 0 #2e7fb3}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.sm{padding:7px 14px;font-size:.88rem}
+
+/* Hero */
+.hero{text-align:center;padding:34px 0 22px}
+.hero-avatars{display:flex;justify-content:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.mini-av{
+  width:74px;height:74px;border-radius:22px;object-fit:cover;
+  border:4px solid #fff;box-shadow:var(--shadow);
+  animation:bob 3s ease-in-out infinite;cursor:pointer;transition:transform .2s;
+}
+.mini-av:nth-child(2){animation-delay:.35s;border-radius:50%}
+.mini-av:nth-child(3){animation-delay:.7s}
+.mini-av:nth-child(4){animation-delay:1.05s;border-radius:50%}
+.mini-av:hover{transform:scale(1.18) rotate(-5deg)!important}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+
+.name-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+input[type="text"]{
+  font:700 1rem "Quicksand",sans-serif;padding:11px 18px;border-radius:999px;
+  border:2px solid var(--line);background:#fff;color:var(--ink);width:260px;max-width:100%;
+  outline:none;
+}
+input[type="text"]:focus{border-color:var(--pink)}
+
+/* 5-Act Scenario Stage */
+.stage-card{
+  background:var(--card);border:3px solid var(--line);border-radius:34px;
+  padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.stage-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.dots{display:flex;gap:8px;align-items:center}
+.dot{
+  width:14px;height:14px;border-radius:50%;background:var(--line);border:0;cursor:pointer;padding:0;
+  transition:transform .2s,background .2s;
+}
+.dot.on{background:var(--pink);transform:scale(1.3)}
+.act-badge{
+  background:var(--butter);padding:5px 14px;border-radius:999px;font-size:.9rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.track-pill{
+  background:#f4ecff;color:#553399;padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:700;
+}
+
+.scene-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center}
+@media (max-width:780px){.scene-grid{grid-template-columns:1fr}}
+
+.cast-stage{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;
+  background:linear-gradient(145deg,#fff8ef,#ffeef6);
+  padding:16px;border-radius:26px;border:2px dashed #f0cadc;
+}
+.cast-card{
+  background:#fff;border-radius:20px;padding:8px 8px 10px;
+  box-shadow:0 6px 14px rgba(0,0,0,.08);text-align:center;cursor:pointer;
+  transition:transform .18s;position:relative;border:2px solid #fff;
+}
+.cast-card:hover{transform:translateY(-6px) rotate(-2deg);border-color:var(--pink)}
+.cast-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.cast-cap{font-size:.82rem;font-weight:700;margin-top:6px;color:var(--ink);line-height:1.25}
+
+.scene-copy h3{font-size:1.7rem;margin-bottom:10px;color:var(--ink)}
+.scene-text{font-size:1.1rem;line-height:1.65;color:var(--soft);min-height:5.5em}
+.bubble-box{
+  margin:14px 0 20px;background:#fff8db;border:2px solid #ffe066;border-radius:20px;
+  padding:12px 16px;font-weight:700;color:#5c4500;
+}
+.stage-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Mood Machine */
+.mood-box{
+  background:linear-gradient(135deg,#ffffff,#fff5fb);
+  border:3px solid var(--line);border-radius:34px;padding:26px;box-shadow:var(--shadow);
+}
+.mood-chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{
+  border:2px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:999px;padding:10px 16px;font:700 .95rem "Quicksand",sans-serif;
+  cursor:pointer;transition:transform .15s,background .15s;
+}
+.chip:hover{transform:scale(1.06)}
+.chip.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+
+.mood-result{
+  display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;
+  background:#fff;border:2px dashed var(--line);border-radius:26px;padding:18px;
+}
+@media (max-width:640px){.mood-result{grid-template-columns:1fr;text-align:center}}
+.mood-photo{
+  width:220px;height:220px;max-width:100%;margin:0 auto;object-fit:cover;
+  border-radius:24px;border:5px solid var(--butter);box-shadow:var(--shadow);
+  animation:popIn .35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+
+/* Full 26-Photo Squad Wall */
+.squad-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.squad-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;
+}
+.polaroid{
+  background:#fff;border-radius:20px;padding:9px 9px 12px;border:2px solid var(--line);
+  box-shadow:0 6px 14px rgba(45,30,62,.07);cursor:pointer;
+  transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column;
+}
+.polaroid:nth-child(odd){transform:rotate(-1.2deg)}
+.polaroid:nth-child(even){transform:rotate(1.2deg)}
+.polaroid:hover{transform:scale(1.06) rotate(0deg)!important;box-shadow:var(--shadow);z-index:2;border-color:var(--pink)}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#f7eef3}
+.polaroid .p-tag{
+  display:inline-block;margin-top:8px;font-size:.75rem;font-weight:700;
+  color:var(--pink);text-transform:uppercase;letter-spacing:.04em;
+}
+.polaroid .p-cap{font-size:.9rem;font-weight:700;margin-top:2px;line-height:1.25}
+
+/* Party Finale */
+.party{
+  background:linear-gradient(135deg,#ffd6e7,#fff1b8);
+  border:3px solid #fff;border-radius:34px;padding:34px 22px;text-align:center;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+
+/* Modal Lightbox */
+.modal{
+  position:fixed;inset:0;background:rgba(28,18,40,.72);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+}
+.modal.open{display:flex}
+.modal-card{
+  background:#fff;border-radius:28px;max-width:440px;width:100%;padding:18px;
+  text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative;
+  animation:popIn .25s ease-out;
+}
+.modal-card img{width:100%;max-height:60vh;object-fit:contain;border-radius:18px;background:#faf5f8}
+.modal-close{
+  position:absolute;top:-12px;right:-12px;width:38px;height:38px;border-radius:50%;
+  border:0;background:var(--pink);color:#fff;font:700 1.1rem sans-serif;cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+
+/* Confetti & click burst */
+.burst{
+  position:fixed;pointer-events:none;z-index:120;font-size:1.5rem;
+  animation:burstAnim .85s ease-out forwards;
+}
+@keyframes burstAnim{
+  from{transform:translate(-50%,-50%) scale(.5)}
+  to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(25deg);opacity:0}
+}
+.confetti-piece{
+  position:fixed;top:-30px;z-index:110;font-size:1.7rem;pointer-events:none;
+  animation:confFall linear forwards;
+}
+@keyframes confFall{
+  to{transform:translateY(108vh) translateX(var(--sway)) rotate(520deg);opacity:.15}
+}
+
+.upload-lbl{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  font:700 .84rem "Quicksand",sans-serif;padding:6px 12px;border-radius:999px;
+  border:2px dashed var(--sky);color:#1f6fa3;background:#eef8ff;
+}
+.upload-lbl input{display:none}
+.now-playing{font-size:.82rem;color:var(--soft);font-weight:700}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-deco" aria-hidden="true" id="bgDeco"></div>
+
+<!-- Top DJ / Background Music Controller -->
+<div class="wrap">
+  <div class="dj-bar" role="region" aria-label="Arka plan müzik çalar">
+    <div class="dj-left">
+      <button class="btn sm" id="playBtn" aria-pressed="false">🎵 Müziği Başlat</button>
+      <div>
+        <div class="dj-title" style="font-size:.95rem">DJ Bebek Çetesi 🎧</div>
+        <div class="now-playing" id="nowPlaying">Hazır • 5 farklı arka plan ritmi</div>
+      </div>
+    </div>
+    <div class="dj-tracks" id="trackBar">
+      <button class="trk-btn auto active" data-track="auto" title="Perdeye göre müziği otomatik değiştir">🔄 Sahneye Göre</button>
+      <button class="trk-btn" data-track="0">☀️ Sabah</button>
+      <button class="trk-btn" data-track="1">💼 Patron</button>
+      <button class="trk-btn" data-track="2">🗣️ Swing</button>
+      <button class="trk-btn" data-track="3">🚀 Parti</button>
+      <button class="trk-btn" data-track="4">🛁 Spa</button>
+      <label class="upload-lbl" title="İstersen bilgisayardan kendi mp3/wav şarkını çal">
+        📁 Kendi Şarkın
+        <input type="file" id="customAudio" accept="audio/*">
+      </label>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-avatars" id="heroAvatars"></div>
+    <h1>Minik Çete: Enerji Paketi! 🎉</h1>
+    <p class="lead" style="margin:10px auto 0">
+      Dağınık sabahlar, patron bakışları, mahalle dedikodusu ve dev kahkahalar… 26 efsane fotoğraftan oluşan 5 perdelik neşeli gösteri başlıyor!
+    </p>
+    <div class="name-bar">
+      <input type="text" id="userName" placeholder="Adını yaz, çete sana seslensin ✨" aria-label="Adın">
+      <button class="btn" id="startShowBtn">🚀 Gösteriyi & Müziği Başlat</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- SECTION 1: 5-Act Interactive Scenario -->
+  <section id="senaryo">
+    <div class="stage-card">
+      <div class="stage-top">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="act-badge" id="actBadge">1. Perde / 5</span>
+          <span class="track-pill" id="actTrackPill">🎵 Sabah Zıpzıpı</span>
+        </div>
+        <div class="dots" id="actDots" aria-label="Perdeler"></div>
+      </div>
+
+      <div class="scene-grid">
+        <div class="cast-stage" id="castStage"></div>
+        <div class="scene-copy">
+          <h3 id="actTitle"></h3>
+          <p class="scene-text" id="actText"></p>
+          <div class="bubble-box" id="actBubble"></div>
+          <div class="stage-nav">
+            <button class="btn alt" id="prevAct">⬅️ Geri</button>
+            <button class="btn" id="nextAct">Sıradaki Perde ➡️</button>
+            <button class="btn mint" id="autoPlayBtn" aria-pressed="false">▶️ Otomatik Şov</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Mood Machine -->
+  <section id="mod">
+    <div class="mood-box">
+      <h2>🎭 Şu An Modun Ne?</h2>
+      <p class="lead">Bir mod seç, çetenin sana özel tepkisini ve arka plan ritmini hemen ateşleyelim!</p>
+      <div class="mood-chips" id="moodChips"></div>
+      <div class="mood-result" id="moodResult">
+        <img class="mood-photo" id="moodImg" src="" alt="Mod fotoğrafı">
+        <div>
+          <h3 id="moodTitle" style="font-size:1.4rem;margin-bottom:6px"></h3>
+          <p id="moodQuote" style="font-size:1.08rem;color:var(--soft)"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn sun" id="randomBtn">🎲 Rastgele Sürpriz At</button>
+            <button class="btn sky" id="cheerBurstBtn">✨ Enerji Patlat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Full Squad Wall (All 26 Photos) -->
+  <section id="kadro">
+    <h2>📸 Tam Kadro: 26 Efsane Kare</h2>
+    <p class="lead">Herhangi bir karta tıkla — büyüt, repliğini oku ve neşe bonusu kap!</p>
+    <div class="squad-filters" id="squadFilters"></div>
+    <div class="squad-grid" id="squadGrid"></div>
+  </section>
+
+  <!-- SECTION 4: Finale -->
+  <section id="final">
+    <div class="party">
+      <h2>🥳 Gün Sonu Kutlaması!</h2>
+      <p class="lead" style="margin:8px auto 20px" id="finaleText">
+        Yorulsak da düşsek de kaşık elde ayaktayız! Şimdi konfetileri patlatıp ritmi yükseltme zamanı.
+      </p>
+      <button class="btn" id="finaleBtn" style="font-size:1.15rem;padding:14px 28px">🎊 Büyük Konfeti & Parti Modu!</button>
+    </div>
+  </section>
+</main>
+
+<!-- Photo Lightbox Modal -->
+<div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="modalCap">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Kapat">✕</button>
+    <img id="modalImg" src="" alt="">
+    <h3 id="modalCap" style="margin-top:12px;font-size:1.25rem"></h3>
+    <p id="modalSub" style="color:var(--soft);margin-top:6px"></p>
+  </div>
+</div>
+
+<audio id="customPlayer" loop style="display:none"></audio>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+
+  // All 26 exact workspace photos with Turkish captions, moods, and categories
+  const PHOTOS = [
+    { file:" .jpg", tag:"sabah", cap:"Günaydınnn!", sub:"Alarm çaldı ama saçlar hâlâ rüya görüyor." },
+    { file:" -15.jpg", tag:"sabah", cap:"Canım sıkılıyo", sub:"Koltuğun tepesinde yerçekimine meydan okuma pozu." },
+    { file:" -13.jpg", tag:"sabah", cap:"Yakıt yükleniyor", sub:"Pipetli ilk yudumdan sonra devreler açılır." },
+    { file:"😌.jpg", tag:"patron", cap:"Ciddi Mesai", sub:"Gözlüğü taktım, çilekli tokamı düzelttim, iPad’deyim." },
+    { file:" -10.jpg", tag:"patron", cap:"Bu iş bizde!", sub:"Laptop arkasından gelen sıcacık ‘hallettim’ gülüşü." },
+    { file:" -17.jpg", tag:"patron", cap:"HELP!", sub:"Evrakların altında kalan minik ekip stajyeri." },
+    { file:" -18.jpg", tag:"patron", cap:"Cüzdan bomboş", sub:"Maaş gününe 24 gün kala hamster bakışı." },
+    { file:"😏.jpg", tag:"dedikodu", cap:"Naber aslanım?", sub:"Minibüs camından kolu sarkıtıp mahalleyi teftiş." },
+    { file:" -3.jpg", tag:"dedikodu", cap:"Anlat bakalım dedikoduları", sub:"Peluş köpeği kaptım, tüm detayları bekliyorum." },
+    { file:" -12.jpg", tag:"dedikodu", cap:"Yan bakış (Side-eye)", sub:"‘Bence pek öyle olmamıştır ama neyse…’ bakışı." },
+    { file:"Kankaya atmalık fotolar.jpg", tag:"dedikodu", cap:"Ay bu beni deli edecek", sub:"Kankaya atmalık resmi sabır taşı pozu." },
+    { file:"Blehhhh😝.jpg", tag:"dedikodu", cap:"Blehhhh 😝", sub:"Tartışmayı tek harekette bitiren final cevabı." },
+    { file:"~Rose.jpg", tag:"enerji", cap:"Yıkılmadım ayaktayım!", sub:"Sandalye devrilse de kaşık elden bırakılmaz." },
+    { file:" -4.jpg", tag:"enerji", cap:"Yallah koçum!", sub:"Pijamalı motivasyon dansı ve tam gaz ileri!" },
+    { file:" -5.jpg", tag:"enerji", cap:"Tam sürat geliyorum!", sub:"Enerjiyi 100’e çıkarıp sahaya koşma anı." },
+    { file:" -6.jpg", tag:"enerji", cap:"Dondurma + Kalp 🫰", sub:"Hem dondurma hem parmak kalp; mutluluk garantili!" },
+    { file:" -2.jpg", tag:"enerji", cap:"TABİKİSİ!", sub:"‘Bugün harika geçecek mi?’ sorusuna net yanıt." },
+    { file:" -7.jpg", tag:"enerji", cap:"Pötikare Neşe", sub:"Kırmızı ceketle sokaklara pozitif enerji dağıtımı." },
+    { file:" -14.jpg", tag:"enerji", cap:"Yanak sıkma bonusu", sub:"Güneşi kıskandıran pamuk yanak gülümsemesi." },
+    { file:" -11.jpg", tag:"enerji", cap:"Kıkır kıkır", sub:"İçten kahkaha krizini elinle tutmaya çalışırken." },
+    { file:"maf.jpg", tag:"vip", cap:"Patron VIP Modu", sub:"Kalpli gözlük ve para desteleriyle günün galibi!" },
+    { file:" -8.jpg", tag:"vip", cap:"Salatalıklı Spa", sub:"Neon yeşil ojeli ayaklar, yüz maskesi, sıfır stres." },
+    { file:" -9.jpg", tag:"vip", cap:"Rahatsız etmeyin", sub:"Spa sonrası gelen ‘bir dakika dinleniyorum’ bakışı." },
+    { file:"139119075987877705.jpg", tag:"vip", cap:"Barış & Zafer ✌️", sub:"Günü tertemiz kapatan efsane hamster işareti." },
+    { file:" -16.jpg", tag:"vip", cap:"Kitap Çadırı Zzz", sub:"‘İki sayfa okuyup yatacağım’ dedikten 4 saniye sonra." },
+    { file:" -19.jpg", tag:"vip", cap:"Good Night 🌙", sub:"Kameraya sıfır mesafeden tombik yanak kapanışı." }
+  ];
+
+  const srcOf = file => encodeURIComponent(file);
+
+  // 5-Act Scenario matching our story
+  const ACTS = [
+    {
+      badge:"1. Perde / 5",
+      title:"Sabah Uyanışı & Yakıt Yükleme",
+      track:0,
+      text:"{N}Alarm çalar! Saçlar elektriğe kapılmış gibi havada, koltuk tepesinde 5 dakika daha uyuklama krizi… Ama ilk pipetli yudum geldiği an bütün devreler ışıl ışıl açılıyor!",
+      bubble:"💬 Çetenin Sabah Notu: Saçın dağınıksa kafana takma, bu senin yaratıcı enerjin!",
+      cast:[" .jpg"," -15.jpg"," -13.jpg"]
+    },
+    {
+      badge:"2. Perde / 5",
+      title:"Büyük Patron Mesaisi Başlıyor",
+      track:1,
+      text:"{N}Gözlükler takılır, çilekli toka yerini alır ve iPad başında aşırı ciddi toplantı başlar. Arada evraklar üstümüze yıkılsa ve cüzdan boş görünse de ekip hâlâ gülümsüyor!",
+      bubble:"💬 Ofis Kuralı: Dosyalar birikirse gülümse, hamster gibi yanakları şişirip devam et.",
+      cast:["😌.jpg"," -10.jpg"," -17.jpg"," -18.jpg"]
+    },
+    {
+      badge:"3. Perde / 5",
+      title:"Öğle Arası & Dedikodu Masası",
+      track:2,
+      text:"{N}Minibüs camından ‘naber aslanım’ diye selam çakılır! Peluş köpek kucağa alınır, yan bakışlar atılır, arada alna vurulup sonunda tatlı bir ‘Blehhhh!’ ile kahkaha patlar.",
+      bubble:"💬 Öğle Molası: Ciddi konuları 15 dakika dışarıda bırakıp sadece gülme vakti!",
+      cast:["😏.jpg"," -3.jpg"," -12.jpg","Kankaya atmalık fotolar.jpg","Blehhhh😝.jpg"]
+    },
+    {
+      badge:"4. Perde / 5",
+      title:"Enerji Patlaması & Moral Tavan!",
+      track:3,
+      text:"{N}Sandalye devrilse bile kaşık elden bırakılmaz! ‘Yallah koçum’ diye dans başlar, dondurmalı kahkaha ve ‘TABİKİSİ!’ pozuyla bütün günün enerjisi gökyüzüne fırlar.",
+      bubble:"💬 Süper Güç: Düşsek de kalkarız, üstüne bir de yanak sıkıp kıkırdarız!",
+      cast:["~Rose.jpg"," -4.jpg"," -5.jpg"," -6.jpg"," -2.jpg"," -14.jpg"]
+    },
+    {
+      badge:"5. Perde / 5",
+      title:"VIP Spa, Zenginlik & Tatlı Kapanış",
+      track:4,
+      text:"{N}Kalpli gözlükler ve salatalık maskesiyle günün şampiyonu dinlenmeye geçer. Kitap çadırının altında huzurlu bir uyku ve ekrana dev bir ‘good night’ öpücüğü!",
+      bubble:"💬 Kapanış Mesajı: Bugünü de harika atlattın, şimdi şımartılma sırası sende!",
+      cast:["maf.jpg"," -8.jpg","139119075987877705.jpg"," -16.jpg"," -19.jpg"]
+    }
+  ];
+
+  // Mood Machine Presets
+  const MOODS = [
+    { id:"uyku", label:"😴 Uyanamadım", track:0, file:" .jpg", title:"Saçlar Havada Ama Kalp Hazır!", quote:"Hemen bir yudum su/kahve kap, 30 saniye içinde ceylan gibi sekmeye başlıyoruz." },
+    { id:"mesai", label:"💼 İşler Çok", track:1, file:"😌.jpg", title:"Patron Gözlüğü Devrede!", quote:"iPad’in başına geçtik, çilekli tokamız bile odaklanmış durumda. Adım adım hepsi biter!" },
+    { id:"dedikodu", label:"👀 Dedikodu Lazım", track:2, file:" -3.jpg", title:"Anlat Bakalım Tüm Detayları!", quote:"Peluş köpeğimi aldım geldim, çaylar hazırsa günün en komik özetini dinliyorum." },
+    { id:"gaza", label:"🚀 Gaza Gelmem Lazım", track:3, file:" -4.jpg", title:"Yallah Koçum! Tam Gaz İleri!", quote:"Sandalye devrilse bile yıkılmıyoruz; üstüne dondurma ve parmak kalple şov yapıyoruz!" },
+    { id:"zengin", label:"💸 Şımarık & Zengin", track:3, file:"maf.jpg", title:"Kalpli Gözlük VIP Havası!", quote:"Bugün kendini dünyanın en havalı patronu ilan etme günü. Keyfine bak!" },
+    { id:"spa", label:"🛁 Rahatsız Etmeyin", track:4, file:" -8.jpg", title:"Salatalık Maskesi + Sıfır Stres", quote:"Telefon elde, ayaklar uzatılmış… Tüm dünyayı sessize alıp keyif yapma zamanı." }
+  ];
+
+  // ==========================================================
+  // MULTI-TRACK WEB AUDIO API SYNTHESIZER (5 DISTINCT BACKGROUNDS)
+  // ==========================================================
+  const TRACKS = [
+    {
+      name:"☀️ Sabah Zıpzıpı (Neşeli Ukulele Pop)",
+      bpm:118, stepsPerBeat:2, len:16,
+      // 0..15 eighth-note steps
+      chords:{
+        0:[261.63,329.63,392.00], // C
+        4:[196.00,246.94,293.66], // G
+        8:[220.00,261.63,329.63], // Am
+        12:[174.61,220.00,261.63] // F
+      },
+      bass:[130.81,0,130.81,164.81, 98.00,0,98.00,123.47, 110.00,0,110.00,130.81, 87.31,0,98.00,0],
+      lead:[523.25,659.25,783.99,659.25, 587.33,783.99,659.25,587.33, 523.25,659.25,880.00,783.99, 698.46,659.25,587.33,523.25],
+      kick:[1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0],
+      snare:[0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+      hat:[1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+      leadType:"triangle", bassType:"triangle", chordType:"sine", bright:1800
+    },
+    {
+      name:"💼 Patron Groove (Funky Ofis Ritim)",
+      bpm:106, stepsPerBeat:4, len:16,
+      chords:{
+        0:[293.66,349.23,440.00,523.25], // Dm7
+        6:[293.66,349.23,440.00,523.25],
+        8:[196.00,246.94,293.66,349.23], // G7
+        14:[261.63,329.63,392.00,493.88] // Cmaj7
+      },
+      bass:[146.83,0,146.83,130.81, 146.83,0,174.61,0, 98.00,0,98.00,123.47, 146.83,0,130.81,110.00],
+      lead:[587.33,0,698.46,0, 659.25,587.33,0,523.25, 587.33,0,783.99,0, 698.46,0,659.25,523.25],
+      kick:[1,0,0,0, 0,0,1,0, 1,0,0,1, 0,0,1,0],
+      snare:[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+      hat:[1,0,1,1, 1,0,1,1, 1,0,1,1, 1,1,1,0],
+      leadType:"sawtooth", bassType:"sawtooth", chordType:"triangle", bright:1200
+    },
+    {
+      name:"🗣️ Dedikodu Swing (Komik Pizzicato)",
+      bpm:124, stepsPerBeat:2, len:16,
+      chords:{
+        0:[261.63,329.63,392.00],
+        4:[220.00,261.63,329.63],
+        8:[174.61,220.00,261.63],
+        12:[196.00,246.94,311.13]
+      },
+      bass:[130.81,0,196.00,0, 110.00,0,164.81,0, 87.31,0,130.81,0, 98.00,0,146.83,0],
+      lead:[523.25,0,622.25,659.25, 523.25,0,440.00,0, 698.46,659.25,587.33,523.25, 493.88,587.33,659.25,0],
+      kick:[1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,1],
+      snare:[0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+      hat:[0,1,0,1, 0,1,0,1, 0,1,0,1, 0,1,1,1],
+      leadType:"sine", bassType:"triangle", chordType:"triangle", bright:1600
+    },
+    {
+      name:"🚀 Parti Patlaması (Enerjik Arcade Dans)",
+      bpm:134, stepsPerBeat:2, len:16,
+      chords:{
+        0:[261.63,329.63,392.00],
+        4:[196.00,246.94,293.66],
+        8:[220.00,261.63,329.63],
+        12:[174.61,220.00,293.66]
+      },
+      bass:[130.81,261.63,130.81,261.63, 98.00,196.00,98.00,196.00, 110.00,220.00,110.00,220.00, 87.31,174.61,98.00,196.00],
+      lead:[523.25,659.25,783.99,1046.5, 783.99,987.77,783.99,587.33, 880.00,783.99,659.25,880.00, 1046.5,880.00,783.99,659.25],
+      kick:[1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1],
+      snare:[0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,1,0],
+      hat:[1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+      leadType:"square", bassType:"sawtooth", chordType:"triangle", bright:2000
+    },
+    {
+      name:"🛁 VIP Spa Lo-Fi (Sıcak Müzik Kutusu)",
+      bpm:84, stepsPerBeat:2, len:16,
+      chords:{
+        0:[261.63,329.63,392.00,493.88],
+        4:[220.00,261.63,329.63,392.00],
+        8:[174.61,220.00,261.63,329.63],
+        12:[196.00,246.94,293.66,349.23]
+      },
+      bass:[130.81,0,0,0, 110.00,0,0,0, 87.31,0,0,0, 98.00,0,0,0],
+      lead:[659.25,0,783.99,0, 523.25,0,659.25,0, 587.33,0,523.25,0, 493.88,0,587.33,0],
+      kick:[1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
+      snare:[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+      hat:[1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+      leadType:"sine", bassType:"sine", chordType:"sine", bright:1000
+    }
+  ];
+
+  let AC = null, masterGain = null, noiseBuf = null;
+  let isPlaying = false, usingCustom = false;
+  let trackMode = "auto"; // "auto" or 0..4
+  let activeTrackIdx = 0;
+  let stepIdx = 0, nextNoteTime = 0, timerId = null;
+
+  function initAudio(){
+    if(AC) return;
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = AC.createDynamicsCompressor();
+    masterGain = AC.createGain();
+    masterGain.gain.value = 0.65;
+    masterGain.connect(comp);
+    comp.connect(AC.destination);
+
+    // White noise buffer for soft percussions
+    noiseBuf = AC.createBuffer(1, AC.sampleRate * 0.25, AC.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    for(let i=0;i<data.length;i++) data[i] = Math.random()*2 - 1;
+  }
+
+  function playTone(freq, time, dur, type, vol, cutoff){
+    if(!freq || !AC) return;
+    const osc = AC.createOscillator();
+    const flt = AC.createBiquadFilter();
+    const g = AC.createGain();
+    osc.type = type || "triangle";
+    osc.frequency.setValueAtTime(freq, time);
+    flt.type = "lowpass";
+    flt.frequency.setValueAtTime(cutoff || 1600, time);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(vol, time + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    osc.connect(flt); flt.connect(g); g.connect(masterGain);
+    osc.start(time);
+    osc.stop(time + dur + 0.03);
+  }
+
+  function playKick(time){
+    const osc = AC.createOscillator();
+    const g = AC.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(135, time);
+    osc.frequency.exponentialRampToValueAtTime(44, time + 0.12);
+    g.gain.setValueAtTime(0.26, time);
+    g.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(time); osc.stop(time + 0.18);
+  }
+
+  function playSnare(time){
+    const src = AC.createBufferSource();
+    src.buffer = noiseBuf;
+    const flt = AC.createBiquadFilter();
+    flt.type = "bandpass"; flt.frequency.value = 1800;
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.11, time);
+    g.gain.exponentialRampToValueAtTime(0.001, time + 0.11);
+    src.connect(flt); flt.connect(g); g.connect(masterGain);
+    src.start(time); src.stop(time + 0.13);
+  }
+
+  function playHat(time){
+    const src = AC.createBufferSource();
+    src.buffer = noiseBuf;
+    const flt = AC.createBiquadFilter();
+    flt.type = "highpass"; flt.frequency.value = 6500;
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.04, time);
+    g.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
+    src.connect(flt); flt.connect(g); g.connect(masterGain);
+    src.start(time); src.stop(time + 0.06);
+  }
+
+  function playPopSFX(freq){
+    if(!isPlaying || usingCustom || !AC) return;
+    playTone(freq || 784, AC.currentTime, 0.16, "sine", 0.14, 2400);
+  }
+
+  function scheduler(){
+    if(!isPlaying || usingCustom || !AC) return;
+    const trk = TRACKS[activeTrackIdx];
+    const stepDur = 60 / trk.bpm / trk.stepsPerBeat;
+    while(nextNoteTime < AC.currentTime + 0.22){
+      const s = stepIdx % trk.len;
+      if(trk.chords[s]){
+        trk.chords[s].forEach(f => playTone(f, nextNoteTime, stepDur * 3.8, trk.chordType, 0.045, trk.bright));
+      }
+      if(trk.bass[s]) playTone(trk.bass[s], nextNoteTime, stepDur * 1.4, trk.bassType, 0.14, 700);
+      if(trk.lead[s]) playTone(trk.lead[s], nextNoteTime, stepDur * 1.25, trk.leadType, 0.085, trk.bright);
+      if(trk.kick[s]) playKick(nextNoteTime);
+      if(trk.snare[s]) playSnare(nextNoteTime);
+      if(trk.hat[s]) playHat(nextNoteTime);
+
+      nextNoteTime += stepDur;
+      stepIdx++;
+    }
+  }
+
+  function updateMusicUI(){
+    const playBtn = $("playBtn");
+    playBtn.textContent = isPlaying ? "⏸️ Müziği Durdur" : "🎵 Müziği Başlat";
+    playBtn.setAttribute("aria-pressed", String(isPlaying));
+
+    if(usingCustom){
+      $("nowPlaying").textContent = (isPlaying ? "Çalıyor: " : "Hazır: ") + "📁 Özel MP3/Ses Dosyası";
+    } else {
+      const modeTxt = trackMode === "auto" ? "Oto • " : "";
+      $("nowPlaying").textContent = (isPlaying ? "Çalıyor: " : "Seçili: ") + modeTxt + TRACKS[activeTrackIdx].name;
+    }
+
+    document.querySelectorAll("#trackBar .trk-btn").forEach(btn => {
+      const val = btn.dataset.track;
+      const isAct = (val === "auto" && trackMode === "auto") || (val !== "auto" && trackMode !== "auto" && Number(val) === activeTrackIdx);
+      btn.classList.toggle("active", !usingCustom && isAct);
+    });
+  }
+
+  function startMusic(){
+    if(usingCustom){
+      $("customPlayer").play().catch(()=>{});
+      isPlaying = true;
+      updateMusicUI();
+      return;
+    }
+    initAudio();
+    if(AC.state === "suspended") AC.resume();
+    if(!isPlaying){
+      isPlaying = true;
+      nextNoteTime = AC.currentTime + 0.06;
+      timerId = setInterval(scheduler, 50);
+    }
+    updateMusicUI();
+  }
+
+  function stopMusic(){
+    isPlaying = false;
+    clearInterval(timerId);
+    timerId = null;
+    if(usingCustom) $("customPlayer").pause();
+    updateMusicUI();
+  }
+
+  function setTrack(idx, forceManual){
+    if(usingCustom && forceManual){
+      $("customPlayer").pause();
+      usingCustom = false;
+    }
+    activeTrackIdx = idx;
+    stepIdx = 0;
+    if(AC) nextNoteTime = AC.currentTime + 0.05;
+    updateMusicUI();
+  }
+
+  $("playBtn").onclick = () => isPlaying ? stopMusic() : startMusic();
+
+  $("trackBar").addEventListener("click", e => {
+    const btn = e.target.closest(".trk-btn");
+    if(!btn) return;
+    const val = btn.dataset.track;
+    usingCustom = false;
+    $("customPlayer").pause();
+    if(val === "auto"){
+      trackMode = "auto";
+      setTrack(ACTS[curAct].track, false);
+    } else {
+      trackMode = Number(val);
+      setTrack(trackMode, true);
+    }
+    if(!isPlaying) startMusic();
+  });
+
+  $("customAudio").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const url = URL.createObjectURL(file);
+    const p = $("customPlayer");
+    p.src = url;
+    stopMusic();
+    usingCustom = true;
+    p.play().then(()=>{ isPlaying = true; updateMusicUI(); }).catch(()=>{ updateMusicUI(); });
+  });
+
+  // ==========================================================
+  // BACKGROUND FLOATERS & CLICK BURSTS
+  // ==========================================================
+  const BG_EMOJIS = ["🍼","✨","💛","🎈","🐣","🌸","⭐","🎵"];
+  for(let i=0;i<14;i++){
+    const s = document.createElement("span");
+    s.className = "floater";
+    s.textContent = BG_EMOJIS[i % BG_EMOJIS.length];
+    s.style.left = (i * 7.2 + 2) + "%";
+    s.style.top = ((i * 23) % 85 + 5) + "%";
+    s.style.animationDelay = (-i * 1.1) + "s";
+    $("bgDeco").appendChild(s);
+  }
+
+  function spawnBurst(x, y){
+    const icons = ["💛","✨","🌸","🎈","⭐","🐣"];
+    for(let k=0;k<7;k++){
+      const el = document.createElement("span");
+      el.className = "burst";
+      el.textContent = icons[(k + Math.floor(Math.random()*icons.length)) % icons.length];
+      el.style.left = x + "px"; el.style.top = y + "px";
+      const ang = (k / 7) * Math.PI * 2;
+      el.style.setProperty("--dx", Math.cos(ang)*75 + "px");
+      el.style.setProperty("--dy", (Math.sin(ang)*75 - 25) + "px");
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 860);
+    }
+  }
+
+  function launchConfetti(count){
+    const icons = ["🎉","💛","🌸","✨","🍼","🎈","⭐"];
+    for(let i=0;i<count;i++){
+      setTimeout(()=>{
+        const c = document.createElement("span");
+        c.className = "confetti-piece";
+        c.textContent = icons[i % icons.length];
+        c.style.left = Math.random()*96 + "vw";
+        c.style.animationDuration = (2.1 + Math.random()*1.6) + "s";
+        c.style.setProperty("--sway", (Math.random()*160 - 80) + "px");
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 3900);
+      }, i * 45);
+    }
+  }
+
+  // Hero mini avatars
+  [" -6.jpg","maf.jpg","Blehhhh😝.jpg","139119075987877705.jpg"].forEach(f => {
+    const p = PHOTOS.find(x => x.file === f);
+    const img = document.createElement("img");
+    img.className = "mini-av";
+    img.src = srcOf(f);
+    img.alt = p ? p.cap : "Bebek";
+    img.onclick = e => { spawnBurst(e.clientX, e.clientY); playPopSFX(880); openModal(p); };
+    $("heroAvatars").appendChild(img);
+  });
+
+  // ==========================================================
+  // PERSONALIZATION & 5-ACT SCENARIO PLAYER
+  // ==========================================================
+  let userName = "";
+  let curAct = 0;
+  let autoShowTimer = null;
+
+  const fmtName = txt => {
+    const prefix = userName ? (userName + ", hazır mısın? ") : "";
+    return txt.replace("{N}", prefix);
+  };
+
+  function renderAct(){
+    const act = ACTS[curAct];
+    $("actBadge").textContent = act.badge;
+    $("actTrackPill").textContent = "🎵 " + TRACKS[act.track].name.split(" (")[0];
+    $("actTitle").textContent = act.title;
+    $("actText").textContent = fmtName(act.text);
+    $("actBubble").textContent = act.bubble;
+
+    // Dots
+    $("actDots").innerHTML = "";
+    ACTS.forEach((_, idx) => {
+      const d = document.createElement("button");
+      d.className = "dot" + (idx === curAct ? " on" : "");
+      d.setAttribute("aria-label", (idx+1) + ". Perde");
+      d.onclick = () => { curAct = idx; renderAct(); };
+      $("actDots").appendChild(d);
+    });
+
+    // Cast photos for this act
+    const stage = $("castStage");
+    stage.innerHTML = "";
+    act.cast.forEach(file => {
+      const p = PHOTOS.find(x => x.file === file);
+      if(!p) return;
+      const card = document.createElement("div");
+      card.className = "cast-card";
+      card.innerHTML = `<img src="${srcOf(p.file)}" alt="${p.cap}"><div class="cast-cap">${p.cap}</div>`;
+      card.onclick = e => {
+        spawnBurst(e.clientX, e.clientY);
+        playPopSFX(659 + Math.random()*300);
+        openModal(p);
+      };
+      stage.appendChild(card);
+    });
+
+    $("prevAct").disabled = curAct === 0;
+    $("prevAct").style.opacity = curAct === 0 ? ".45" : "1";
+    $("nextAct").textContent = curAct === ACTS.length - 1 ? "Başa Dön 🔁" : "Sıradaki Perde ➡️";
+
+    if(trackMode === "auto" && !usingCustom){
+      setTrack(act.track, false);
+    }
+  }
+
+  $("prevAct").onclick = () => { if(curAct > 0){ curAct--; renderAct(); playPopSFX(523); } };
+  $("nextAct").onclick = () => {
+    curAct = (curAct + 1) % ACTS.length;
+    renderAct();
+    playPopSFX(784);
+    if(curAct === ACTS.length - 1) launchConfetti(18);
+  };
+
+  function toggleAutoShow(){
+    const btn = $("autoPlayBtn");
+    if(autoShowTimer){
+      clearInterval(autoShowTimer);
+      autoShowTimer = null;
+      btn.textContent = "▶️ Otomatik Şov";
+      btn.setAttribute("aria-pressed","false");
+    } else {
+      if(!isPlaying) startMusic();
+      btn.textContent = "⏹️ Şovu Durdur";
+      btn.setAttribute("aria-pressed","true");
+      autoShowTimer = setInterval(()=>{
+        curAct = (curAct + 1) % ACTS.length;
+        renderAct();
+      }, 6500);
+    }
+  }
+  $("autoPlayBtn").onclick = toggleAutoShow;
+
+  $("startShowBtn").onclick = () => {
+    userName = $("userName").value.trim();
+    if(userName){
+      $("finaleText").textContent = userName + ", yorulsak da düşsek de kaşık elde ayaktayız! Şimdi konfetileri patlatıp ritmi yükseltme zamanı.";
+    }
+    renderAct();
+    if(!isPlaying) startMusic();
+    launchConfetti(22);
+    $("senaryo").scrollIntoView({behavior:"smooth"});
+  };
+  $("userName").addEventListener("keydown", e => { if(e.key === "Enter") $("startShowBtn").click(); });
+
+  // ==========================================================
+  // MOOD MACHINE
+  // ==========================================================
+  function showMood(m){
+    document.querySelectorAll("#moodChips .chip").forEach(c => c.classList.toggle("on", c.dataset.id === m.id));
+    const img = $("moodImg");
+    img.style.animation = "none";
+    img.offsetHeight; // reflow
+    img.style.animation = "";
+    img.src = srcOf(m.file);
+    $("moodTitle").textContent = (userName ? userName + " • " : "") + m.title;
+    $("moodQuote").textContent = m.quote;
+
+    if(trackMode === "auto" && !usingCustom) setTrack(m.track, false);
+    playPopSFX(880);
+  }
+
+  MOODS.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.dataset.id = m.id;
+    b.textContent = m.label;
+    b.onclick = e => { showMood(m); spawnBurst(e.clientX, e.clientY); };
+    $("moodChips").appendChild(b);
+  });
+
+  $("randomBtn").onclick = e => {
+    const p = PHOTOS[Math.floor(Math.random() * PHOTOS.length)];
+    const img = $("moodImg");
+    img.style.animation = "none"; img.offsetHeight; img.style.animation = "";
+    img.src = srcOf(p.file);
+    $("moodTitle").textContent = "🎲 Sürpriz Kare: " + p.cap;
+    $("moodQuote").textContent = p.sub;
+    document.querySelectorAll("#moodChips .chip").forEach(c => c.classList.remove("on"));
+    spawnBurst(e.clientX, e.clientY);
+    playPopSFX(987);
+  };
+
+  $("cheerBurstBtn").onclick = e => {
+    launchConfetti(28);
+    spawnBurst(e.clientX, e.clientY);
+    playPopSFX(1046);
+  };
+
+  // ==========================================================
+  // FULL 26-PHOTO SQUAD WALL
+  // ==========================================================
+  const TAGS = [
+    {id:"hepsi", label:"🌟 Hepsi (26)"},
+    {id:"sabah", label:"☀️ Sabah"},
+    {id:"patron", label:"💼 Patron"},
+    {id:"dedikodu", label:"🗣️ Dedikodu"},
+    {id:"enerji", label:"🚀 Enerji"},
+    {id:"vip", label:"🛁 VIP Spa"}
+  ];
+  let activeFilter = "hepsi";
+
+  function renderSquad(){
+    const grid = $("squadGrid");
+    grid.innerHTML = "";
+    PHOTOS.filter(p => activeFilter === "hepsi" || p.tag === activeFilter).forEach(p => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+      card.innerHTML = `<img loading="lazy" src="${srcOf(p.file)}" alt="${p.cap}"><span class="p-tag">${p.tag}</span><div class="p-cap">${p.cap}</div>`;
+      card.onclick = e => {
+        spawnBurst(e.clientX, e.clientY);
+        playPopSFX(784);
+        openModal(p);
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  TAGS.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "chip" + (t.id === activeFilter ? " on" : "");
+    b.textContent = t.label;
+    b.onclick = () => {
+      activeFilter = t.id;
+      document.querySelectorAll("#squadFilters .chip").forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+      renderSquad();
+    };
+    $("squadFilters").appendChild(b);
+  });
+
+  // ==========================================================
+  // LIGHTBOX MODAL & FINALE
+  // ==========================================================
+  function openModal(p){
+    if(!p) return;
+    $("modalImg").src = srcOf(p.file);
+    $("modalCap").textContent = p.cap;
+    $("modalSub").textContent = p.sub;
+    $("photoModal").classList.add("open");
+  }
+  $("modalClose").onclick = () => $("photoModal").classList.remove("open");
+  $("photoModal").onclick = e => { if(e.target === $("photoModal")) $("photoModal").classList.remove("open"); };
+  document.addEventListener("keydown", e => { if(e.key === "Escape") $("photoModal").classList.remove("open"); });
+
+  $("finaleBtn").onclick = () => {
+    setTrack(3, false);
+    if(!isPlaying) startMusic();
+    launchConfetti(45);
+  };
+
+  // Init
+  renderAct();
+  showMood(MOODS[3]); // Start mood box with energetic mood!
+  renderSquad();
+  updateMusicUI();
+})();
+</script>
+</body>
+</html>
